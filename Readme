@@ -1,0 +1,137 @@
+Hybrid Physics-Informed Machine Learning for Ballistic Range Prediction
+
+This project builds a hybrid physics–machine-learning model to predict the ballistic range of a projectile under simplified drag conditions. It compares:
+
+Raw Linear Regression using (v, θ)
+
+Physics-Feature Model using v²·sin(2θ)
+
+Polynomial Ridge Regression
+
+The physics-informed model achieves near-perfect accuracy, proving the effectiveness of combining classical equations with ML.
+
+1. Problem Statement
+
+Defense systems such as artillery, UAV payload drops, and guided weapons require accurate prediction of projectile landing range. Classical physics alone does not capture real-world drag and noise. ML alone fails without physical constraints.
+
+This project builds a hybrid model that incorporates both.
+
+2. Physics Background
+
+Projectile ideal range:
+
+𝑅
+=
+𝑣
+2
+sin
+⁡
+(
+2
+𝜃
+)
+𝑔
+R=
+g
+v
+2
+sin(2θ)
+	​
+
+
+Where:
+v = launch velocity
+θ = launch angle
+g = 9.81 m/s²
+
+Simplified drag added:
+
+𝑅
+=
+𝑅
+−
+0.0003
+⋅
+𝑣
+1.2
+R=R−0.0003⋅v
+1.2
+
+Physics feature used for ML:
+
+𝐹
+=
+𝑣
+2
+sin
+⁡
+(
+2
+𝜃
+)
+F=v
+2
+sin(2θ)
+3. Dataset Generation
+
+1000 synthetic samples
+
+v ∈ [50, 300] m/s
+
+θ ∈ [10°, 80°]
+
+Added simplified drag
+
+Data stored in projectile_data_v2.xlsx
+
+4. Models Implemented
+A. Raw Linear Regression
+
+Inputs: v, θ
+Performance:
+RMSE = 915.7
+R² = 0.8134
+
+B. Physics Feature Model (v²·sin(2θ))
+
+Performance:
+RMSE = 0.03
+R² = 0.9999999998
+
+C. Polynomial Ridge Regression
+
+Performance:
+RMSE = 0.02
+R² = 0.99999999987
+
+5. Results
+
+The physics-informed model collapses nonlinear projectile motion into a single feature, resulting in almost perfect predictions.
+
+True vs Predicted Comparison
+
+(Insert image here from results folder)
+
+6. How to Run
+pip install -r requirements.txt
+cd src
+python main.py
+
+7. Future Work
+
+Full air-drag model (Cd, A, ρ)
+
+Wind model
+
+Sensor noise simulation
+
+Monte Carlo uncertainty estimation
+
+Real-field trajectory dataset
+
+8. Author
+
+Shwet
+B.Tech CSE (AI/ML)
+DYPCET
+Interested in AI + Defense applications
